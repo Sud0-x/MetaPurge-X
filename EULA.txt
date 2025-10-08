@@ -1,0 +1,35 @@
+MetaPurge-X End User License Agreement (EULA)
+
+IMPORTANT: READ THIS AGREEMENT CAREFULLY BEFORE USING THE SOFTWARE.
+
+By using MetaPurge-X (the "Software"), you agree to be bound by this EULA. If you do not agree, do not use the Software.
+
+1. Ethical and Legal Use
+You agree to use the Software only for lawful, ethical purposes, and only with files that you own or are authorized to process. The Software includes explicit consent gates and logging intended to prevent misuse. Attempting to bypass these safeguards is prohibited.
+
+2. Offline-First
+The Software is designed for offline use. It will not phone-home or perform network-based tracking. Any UI maps or features that require network access will not function unless you explicitly provide local, offline data sources.
+
+3. No Warranty
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND.
+
+4. Limitation of Liability
+In no event shall the authors be liable for any claim, damages or other liability arising from the use of the Software.
+
+5. Acceptance
+On first run, you must acknowledge acceptance by providing the phrase: I_ACCEPT_METAPURGE_EULA. This acceptance is recorded locally.
+
+6. Consent Gate
+For destructive operations, you must provide the consent phrase: I_OWN_THIS_FILE_OR_HAVE_PERMISSION.
+
+7. Privacy
+The Software stores audit logs and cryptographic keys locally in your configuration directory. You are responsible for protecting access to this directory.
+
+8. Third-Party Tools
+The Software relies on third-party tools (e.g., exiftool, ffmpeg). Their licenses and usage terms apply independently.
+
+9. Governing Law
+This EULA shall be governed by applicable law in your jurisdiction.
+
+--
+To continue, you must accept this EULA by providing the exact phrase: I_ACCEPT_METAPURGE_EULA

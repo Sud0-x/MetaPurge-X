@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+
+# Test and cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.egg-info/
+**/*.egg-info/
+
+# Release bundles
+release/
+
+# Local smoke/testing
+.smoke/
+
+# Backup of old .git directory
+.git.broken*/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,12 @@
+{
+  "ui.title": "मेटापर्ज-एक्स",
+  "ui.inspect": "निरीक्षण",
+  "ui.sanitize": "स्वच्छ करें",
+  "ui.preset": "प्रिसेट",
+  "ui.keep.camera": "कैमरा मॉडल रखें",
+  "ui.keep.device": "डिवाइस रखें",
+  "ui.consent": "सहमति वाक्य",
+  "ui.consent.placeholder": "I_OWN_THIS_FILE_OR_HAVE_PERMISSION",
+  "ui.offline": "यह UI ऑफलाइन काम करता है",
+  "ui.submit": "जमा करें"
+}

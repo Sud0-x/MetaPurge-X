@@ -1,0 +1,4 @@
+# MetaPurge-X third-party checksums (SHA256)
+# Generated on 2025-10-06T11:02:55Z
+# ffmpeg not found at /opt/metapurge/bin/ffmpeg; place a static binary and re-run
+391399adb74b28e9c2e68e0c8fed1ee875d7f9e92697e8629fe4022ebf836e20  /opt/metapurge/bin/exiftool

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MetaPurge-X (Offline)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>MetaPurge-X</h1>
+    <p>Offline Metadata Inspector & Sanitizer</p>
+
+    <section>
+      <h2>Inspect</h2>
+      <div id="inspectDrop" class="dropzone">Drop a file here or choose...</div>
+      <form id="inspectForm">
+        <input id="inspectFile" type="file" name="file" required />
+        <button type="submit">Inspect</button>
+      </form>
+      <pre id="inspectOut"></pre>
+    </section>
+
+    <section>
+      <h2>Sanitize</h2>
+      <div id="stripDrop" class="dropzone">Drop a file here or choose...</div>
+      <form id="stripForm">
+        <input id="stripFile" type="file" name="file" required />
+        <label>Preset:
+          <select name="preset">
+            <option value="strict">strict</option>
+            <option value="balanced" selected>balanced</option>
+            <option value="audit-only">audit-only</option>
+          </select>
+        </label>
+        <div>
+          <label><input type="checkbox" name="keep" value="camera_model"> Keep camera model</label>
+          <label><input type="checkbox" name="keep" value="device"> Keep device</label>
+          <label><input type="checkbox" name="keep" value="artist"> Keep artist</label>
+          <label><input type="checkbox" name="keep" value="copyright"> Keep copyright</label>
+          <label><input type="checkbox" name="keep" value="orientation"> Keep orientation</label>
+          <label><input type="checkbox" name="keep" value="software"> Keep software</label>
+        </div>
+        <div class="consent">
+          <label>Consent phrase:
+            <input type="text" name="consent" placeholder="I_OWN_THIS_FILE_OR_HAVE_PERMISSION" required />
+          </label>
+        </div>
+        <button type="submit">Sanitize</button>
+      </form>
+      <pre id="stripOut"></pre>
+    </section>
+  </div>
+
+  <script>
+    const TOKEN = "{{ token }}";
+    async function postForm(url, form) {
+      const fd = new FormData(form);
+      const res = await fetch(url + '?token=' + encodeURIComponent(TOKEN), { method: 'POST', body: fd });
+      return res.json();
+    }
+    function enableDnD(dropId, fileInputId) {
+      const drop = document.getElementById(dropId);
+      const input = document.getElementById(fileInputId);
+      ['dragenter','dragover','dragleave','drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+      ['dragenter','dragover'].forEach(evt => drop.addEventListener(evt, () => drop.classList.add('highlight')));
+      ['dragleave','drop'].forEach(evt => drop.addEventListener(evt, () => drop.classList.remove('highlight')));
+      drop.addEventListener('drop', (e) => {
+        const files = e.dataTransfer.files;
+        if (files && files.length) {
+          input.files = files;
+        }
+      });
+    }
+    enableDnD('inspectDrop','inspectFile');
+    enableDnD('stripDrop','stripFile');
+
+    document.getElementById('inspectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const out = document.getElementById('inspectOut');
+      out.textContent = 'Working...';
+      try {
+        const data = await postForm('/api/inspect', e.target);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err;
+      }
+    });
+    document.getElementById('stripForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const out = document.getElementById('stripOut');
+      out.textContent = 'Working...';
+      try {
+        const data = await postForm('/api/strip', e.target);
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err;
+      }
+    });
+  </script>
+</body>
+</html>
