@@ -58,7 +58,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/metapurge-x/metapurge-x"
-Repository = "https://github.com/metapurge-x/metapurge-x"
-Issues = "https://github.com/metapurge-x/metapurge-x/issues"
-Documentation = "https://github.com/metapurge-x/metapurge-x#readme"
+Homepage = "https://github.com/Sud0-x/MetaPurge-X"
+Repository = "https://github.com/Sud0-x/MetaPurge-X"
+Issues = "https://github.com/Sud0-x/MetaPurge-X/issues"
+Documentation = "https://github.com/Sud0-x/MetaPurge-X#readme"

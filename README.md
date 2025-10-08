@@ -1,6 +1,6 @@
 # MetaPurge-X
 
-[![CI Status](https://github.com/metapurge-x/metapurge-x/actions/workflows/ci.yml/badge.svg)](https://github.com/metapurge-x/metapurge-x/actions)
+[![CI Status](https://github.com/Sud0-x/MetaPurge-X/actions/workflows/ci.yml/badge.svg)](https://github.com/Sud0-x/MetaPurge-X/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **MetaPurge-X** is a secure, offline-first metadata inspector and sanitizer for Linux. It removes sensitive metadata (GPS, timestamps, device IDs, camera models) from images, PDFs, Office documents, and media files while maintaining data integrity through cryptographic auditing.
@@ -32,8 +32,18 @@ By using this tool, you agree to use it only for ethical purposes and with prope
 ### Installation
 
 ```bash
-git clone https://github.com/metapurge-x/metapurge-x.git
-cd metapurge-x
+# Clone the repository
+git clone https://github.com/Sud0-x/MetaPurge-X.git
+cd MetaPurge-X
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Install system dependencies (Ubuntu/Debian)
+sudo apt update
+sudo apt install -y exiftool ffmpeg
+
+# Build the binary
 make build
 ```
 

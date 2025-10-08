@@ -12,19 +12,28 @@ Note: On first run, you must accept the EULA with the phrase I_ACCEPT_METAPURGE_
 
 ## Commands
 
-- inspect PATH: Extracts metadata to JSON
-- strip PATH [--preset strict|balanced|audit-only] [--backup/--no-backup] [--keyfile FILE] [--keep field]... [--consent text]
-- batch DIR [--preset ...] [--threads N] [--confirm]
-- convert PATH --to FORMAT
-- backup PATH --encrypt --keyfile FILE
-- restore PATH.bak.json --keyfile FILE
-- show-gps PATH
-- hash PATH
-- sign PATH
-- notarize PATH --out ZIP
-- audit-log [--list]
-- verify-audit AUDIT_ID
-- ui [--host 127.0.0.1] [--port 8080]
+### Core Commands
+- **inspect PATH**: Extract metadata to JSON format
+- **strip PATH**: Strip metadata with consent gate (requires --consent)
+- **batch DIR**: Batch process directory recursively
+- **hash PATH**: Compute file hash (SHA256 or SHA512)
+
+### Conversion & Backup
+- **convert PATH --to FORMAT**: Convert file to new format
+- **backup PATH --encrypt --keyfile FILE**: Create encrypted backup
+- **restore BACKUP.json --keyfile FILE**: Restore from encrypted backup
+
+### GPS & Location
+- **show-gps PATH**: Show GPS coordinates if present
+
+### Security & Auditing
+- **sign PATH**: Sign file with RSA private key
+- **notarize PATH --out ZIP**: Bundle file + audit + pubkey into signed ZIP
+- **audit-log [--list|--id AUDIT_ID]**: List or show audit records
+- **verify-audit AUDIT_ID**: Verify audit record signature
+
+### Web Interface
+- **ui [--host HOST] [--port PORT]**: Run offline Flask web interface
 
 ## Examples
 
