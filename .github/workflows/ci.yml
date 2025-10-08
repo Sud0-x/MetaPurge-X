@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+
+      - name: Lint
+        run: |
+          ruff check .
+          black --check .
+
+      - name: Tests
+        run: pytest -q
+
+      - name: Dependency audit (non-blocking)
+        run: |
+          python -m pip install pip-audit
+          pip-audit || true
+
+      - name: Build binary
+        run: |
+          bash scripts/build_bundle.sh || true
