@@ -8,41 +8,32 @@ ENTRY="src/metapurge/__main__.py"
 # Ensure we run from project root so relative paths resolve
 cd "$PROJECT_ROOT"
 
-# Prefer /opt/metapurge/bin, fallback to PATH
-FFMPEG="/opt/metapurge/bin/ffmpeg"
-EXIFTOOL="/opt/metapurge/bin/exiftool"
-
-if [[ ! -x "$FFMPEG" ]]; then
-  if command -v ffmpeg >/dev/null 2>&1; then
-    FFMPEG=$(command -v ffmpeg)
-  else
-    echo "WARNING: ffmpeg not found at /opt/metapurge/bin or PATH. Some media operations will be unavailable." >&2
-  fi
+# Activate virtual environment if it exists
+if [[ -f ".venv/bin/activate" ]]; then
+    source .venv/bin/activate
+    echo "Activated virtual environment"
 fi
 
-if [[ ! -x "$EXIFTOOL" ]]; then
-  if command -v exiftool >/dev/null 2>&1; then
-    EXIFTOOL=$(command -v exiftool)
-  else
-    echo "WARNING: exiftool not found at /opt/metapurge/bin or PATH. Image/PDF metadata extraction will be limited." >&2
-  fi
+echo "Checking for external dependencies..."
+
+# Check for ffmpeg
+if command -v ffmpeg >/dev/null 2>&1; then
+    echo "Found ffmpeg: $(command -v ffmpeg)"
+else
+    echo "WARNING: ffmpeg not found in PATH. Some media operations will be unavailable." >&2
 fi
 
-# Optional checksum validation if provided
-if [[ -f "$PROJECT_ROOT/third_party/checksums.txt" ]]; then
-  echo "Validating third-party checksums..."
-  if grep -E '^[0-9a-f]{64}[[:space:]]+/opt/metapurge/bin/' "$PROJECT_ROOT/third_party/checksums.txt" >/dev/null 2>&1; then
-    sha256sum -c "$PROJECT_ROOT/third_party/checksums.txt" || {
-      echo "Checksum validation failed. Please verify binaries in /opt/metapurge/bin." >&2
-      exit 1
-    }
-  else
-    echo "No checksum lines found. Skipping validation (populate third_party/checksums.txt)." >&2
-  fi
+# Check for exiftool
+if command -v exiftool >/dev/null 2>&1; then
+    echo "Found exiftool: $(command -v exiftool)"
+else
+    echo "WARNING: exiftool not found in PATH. Image/PDF metadata extraction will be limited." >&2
 fi
 
 # Ensure dist dir
 mkdir -p "$DIST_DIR"
+
+echo "Building MetaPurge-X binary with PyInstaller..."
 
 # Build one-file binary with bundled assets
 pyinstaller --clean --onefile -n metapurge \
@@ -51,10 +42,12 @@ pyinstaller --clean --onefile -n metapurge \
   --add-data "EULA.txt:EULA.txt" \
   "$ENTRY"
 
-# Move artifact
+# Check if build succeeded
 if [[ -f "dist/metapurge" ]]; then
-  echo "Build succeeded: dist/metapurge"
+  echo "✅ Build succeeded: dist/metapurge"
+  echo "Binary size: $(du -h dist/metapurge | cut -f1)"
+  echo "To test the binary, run: ./dist/metapurge --help"
 else
-  echo "ERROR: PyInstaller did not produce dist/metapurge" >&2
+  echo "❌ ERROR: PyInstaller did not produce dist/metapurge" >&2
   exit 1
 fi

@@ -7,7 +7,9 @@ PYTHON ?= python3
 PIP ?= pip3
 
 build: ## Build single-binary using PyInstaller
-	@$(PYTHON) -m pip install -e .[dev]
+	@if [ ! -d ".venv" ]; then python3 -m venv .venv; fi
+	@.venv/bin/python -m pip install --upgrade pip
+	@.venv/bin/python -m pip install -e .[dev]
 	@bash scripts/build_bundle.sh
 
 package: ## Build wheel/sdist (optional)
